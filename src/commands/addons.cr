@@ -332,6 +332,93 @@ module Build
         end
       end
 
+      # Change an addon's plan in place (buildio/build#2413). Never deprovisions.
+      @[ACONA::AsCommand("addons:upgrade")]
+      class Upgrade < Base
+        protected def configure : Nil
+          self
+            .name("addons:upgrade")
+            .description(t("commands.addons.upgrade.description"))
+            .argument("addon", :required, t("commands.common.arguments.addon"))
+            .argument("plan", :optional, t("commands.addons.upgrade.arguments.plan"))
+            .option("app", "a", :optional, t("commands.common.options.app_id_or_name"))
+            .option("json", "j", :none, t("commands.common.options.json"))
+            .help(t("commands.addons.upgrade.help"))
+            .aliases(["addons:downgrade"])
+        end
+
+        protected def execute(input : ACON::Input::Interface, output : ACON::Output::Interface) : ACON::Command::Status
+          addon_id = input.argument("addon", type: String)
+          plan_arg = input.argument("plan", type: String?)
+          json_output = input.option("json", type: Bool)
+
+          begin
+            api
+            addon = JSON.parse(request(:GET, "/api/v1/addons/#{URI.encode_path(addon_id)}"))
+            service = addon["addon_service"]["name"].as_s
+            current = addon["plan"]["name"].as_s
+            app_name = input.option("app", type: String?).presence || addon["app"]["name"].as_s
+            plans = JSON.parse(request(:GET, "/api/v1/addon-services/#{URI.encode_path(service)}/plans")).as_a
+
+            if plan_arg.nil? || plan_arg.blank?
+              rows = plans.map { |p| {p["name"].as_s == current ? t("runtime.addons.upgrade.current_marker") : "", "#{service}:#{p["name"].as_s}", price(p)} }
+              print_table(output, {"", t("runtime.addons.headers.slug"), t("runtime.addons.headers.price")}, rows)
+              return ACON::Command::Status::SUCCESS
+            end
+
+            target = plan_arg.includes?(':') ? plan_arg : "#{service}:#{plan_arg}"
+            new_plan = target.partition(':').last
+            if new_plan == current
+              output.puts t("runtime.addons.upgrade.unchanged", addon: addon_id, plan: current)
+              return ACON::Command::Status::SUCCESS
+            end
+
+            if input.interactive?
+              question = ACON::Question::Confirmation.new(t("runtime.addons.upgrade.confirm", addon: addon_id, app: app_name,
+                old: "#{current} (#{price(plans.find { |p| p["name"].as_s == current })})",
+                new: "#{new_plan} (#{price(plans.find { |p| p["name"].as_s == new_plan })})"), false)
+              unless helper(ACON::Helper::Question).ask(input, output, question)
+                output.puts t("runtime.addons.upgrade.cancelled")
+                return ACON::Command::Status::FAILURE
+              end
+            end
+
+            data = request(:PATCH, "/api/v1/apps/#{URI.encode_path(app_name)}/addons/#{URI.encode_path(addon_id)}", {plan: target}.to_json)
+            if json_output
+              output.puts data
+            else
+              updated = JSON.parse(data)
+              output.puts t("runtime.addons.upgrade.done", addon: addon_id, app: app_name, old: current,
+                new: updated["plan"]["name"].as_s, price: price(updated["billed_price"]?))
+            end
+            ACON::Command::Status::SUCCESS
+          rescue e : ::Build::ApiError
+            # Build returns the refusal as {code, message[, available_plans]}: show it, never a raw body.
+            parsed = JSON.parse(e.message.to_s) rescue nil
+            message = parsed.try(&.["message"]?).try(&.as_s?) || e.message.to_s
+            output.puts "<error>#{t("runtime.addons.upgrade.failed", error: message)}</error>"
+            if plans = parsed.try(&.["available_plans"]?).try(&.as_a?)
+              output.puts t("runtime.addons.create.available_plans", plans: plans.map(&.as_s).join(", "))
+            end
+            ACON::Command::Status::FAILURE
+          end
+        end
+
+        private def price(plan : JSON::Any?) : String
+          money = plan.try { |p| p["monthly_price"]? || p }
+          cents = money.try(&.["cents"]?).try(&.as_i?)
+          unit = money.try(&.["unit"]?).try(&.as_s?)
+          cents && unit ? "$#{"%.2f" % (cents / 100.0)}/#{unit}" : "?"
+        end
+
+        private def request(method : Symbol, path : String, body : String? = nil) : String
+          headers = {"Accept" => "application/json", "Content-Type" => "application/json"}
+          data, _status, _headers = ::Build::ApiClient.default.call_api(method, path, :"AddonsApi.update_addon", "String", body,
+            ["bearer", "oauth2"], headers, Hash(String, String).new, Hash(String, String).new, Hash(Symbol, (String | ::File)).new)
+          data
+        end
+      end
+
       @[ACONA::AsCommand("addons:destroy")]
       class Destroy < Base
         protected def configure : Nil

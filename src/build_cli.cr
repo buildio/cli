@@ -127,6 +127,7 @@ application.add ::Build::Commands::Addons::Services.new
 application.add ::Build::Commands::Addons::Plans.new
 application.add ::Build::Commands::Addons::Create.new
 application.add ::Build::Commands::Addons::Info.new
+application.add ::Build::Commands::Addons::Upgrade.new
 application.add ::Build::Commands::Addons::Destroy.new
 application.add ::Build::Commands::Addons::Attach.new
 application.add ::Build::Commands::Addons::Detach.new
