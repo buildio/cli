@@ -41,7 +41,7 @@ jobs:
           - runner: macos-15-intel
             asset_arch: amd64
             macos_min: '10.7'
-          - runner: macos-14
+          - runner: macos-15
             asset_arch: arm64
             macos_min: '11.0'
     runs-on: ${{ matrix.runner }}
