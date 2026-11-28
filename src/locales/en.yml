@@ -125,6 +125,11 @@ en:
       info:
         description: "Show info about an addon."
         help: "Show detailed information about an addon, including attachments."
+      upgrade:
+        description: "Change an addon's plan (alias: addons:downgrade)."
+        arguments:
+          plan: "New plan, as service:plan or plan. Omit to list the plans."
+        help: "Change the plan of an addon in place. The addon, its attachments and its config vars stay. Use -n to skip the confirmation."
       destroy:
         description: "Destroy an addon."
         help: "Destroy an addon (deprovisions and removes from all attached apps)."
@@ -702,6 +707,13 @@ en:
       info:
         attachments_title: "=== Attachments"
         failed: "Failed to get addon info: %{error}"
+      upgrade:
+        current_marker: "current"
+        unchanged: "%{addon} is already on plan %{plan}."
+        confirm: "Change %{addon} on %{app} from %{old} to %{new}? [y/N] "
+        cancelled: "Plan not changed."
+        done: "Changed %{addon} on %{app} from %{old} to %{new} (%{price})"
+        failed: "Plan change refused: %{error}"
       destroy:
         done: "Destroying %{name} on %{app}... done"
         failed: "Failed to destroy addon: %{error}"
