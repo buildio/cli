@@ -155,6 +155,66 @@ module Build
           return ACON::Command::Status::SUCCESS
         end
       end
+
+      @[ACONA::AsCommand("apps:github:connect")]
+      class GithubConnect < Base
+        protected def configure : Nil
+          self
+            .name("apps:github:connect")
+            .description(t("commands.apps.github_connect.description"))
+            .argument("repo", :required, t("commands.apps.github_connect.arguments.repo"))
+            .option("app", "a", :required, t("commands.common.options.app"))
+            .help(t("commands.apps.github_connect.help"))
+        end
+
+        protected def execute(input : ACON::Input::Interface, output : ACON::Output::Interface) : ACON::Command::Status
+          app_name = input.option("app", type: String?)
+          if app_name.nil? || app_name.empty?
+            print_error(output, t("runtime.errors.specify_app_with_app_flag"))
+            return ACON::Command::Status::FAILURE
+          end
+          repo = input.argument("repo", type: String)
+          apps_api.connect_app_github(app_name, ::Build::ConnectAppGithubRequest.new(repo: repo))
+          output.puts t("runtime.apps.github_connect.done", app: app_name, repo: repo)
+          ACON::Command::Status::SUCCESS
+        rescue ex : ::Build::ApiError
+          print_error(output, api_error_message(ex))
+          ACON::Command::Status::FAILURE
+        rescue ex : Exception
+          print_api_error(output, ex, local_server_hint: false)
+          ACON::Command::Status::FAILURE
+        end
+      end
+
+      @[ACONA::AsCommand("apps:github:auto-deploy")]
+      class GithubAutoDeploy < Base
+        protected def configure : Nil
+          self
+            .name("apps:github:auto-deploy")
+            .description(t("commands.apps.github_auto_deploy.description"))
+            .option("app", "a", :required, t("commands.common.options.app"))
+            .option("branch", "b", :required, t("commands.apps.github_auto_deploy.options.branch"))
+            .help(t("commands.apps.github_auto_deploy.help"))
+        end
+
+        protected def execute(input : ACON::Input::Interface, output : ACON::Output::Interface) : ACON::Command::Status
+          app_name = input.option("app", type: String?)
+          if app_name.nil? || app_name.empty?
+            print_error(output, t("runtime.errors.specify_app_with_app_flag"))
+            return ACON::Command::Status::FAILURE
+          end
+          branch = input.option("branch", type: String?)
+          apps_api.enable_app_github_auto_deploy(app_name, ::Build::EnableAppGithubAutoDeployRequest.new(branch: branch))
+          output.puts branch ? t("runtime.apps.github_auto_deploy.done", app: app_name, branch: branch) : t("runtime.apps.github_auto_deploy.done_default", app: app_name)
+          ACON::Command::Status::SUCCESS
+        rescue ex : ::Build::ApiError
+          print_error(output, api_error_message(ex))
+          ACON::Command::Status::FAILURE
+        rescue ex : Exception
+          print_api_error(output, ex, local_server_hint: false)
+          ACON::Command::Status::FAILURE
+        end
+      end
     end
   end
 end
