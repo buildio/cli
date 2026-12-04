@@ -93,6 +93,8 @@ application.add ::Build::Commands::App::List.new
 application.add ::Build::Commands::App::Info.new
 application.add ::Build::Commands::App::Stacks.new
 application.add ::Build::Commands::App::StacksSet.new
+application.add ::Build::Commands::App::GithubConnect.new
+application.add ::Build::Commands::App::GithubAutoDeploy.new
 application.add ::Build::Commands::Team::List.new
 application.add ::Build::Commands::Team::Info.new
 application.add ::Build::Commands::Namespace::List.new
@@ -111,6 +113,8 @@ application.add ::Build::Commands::Process::Scale.new
 application.add ::Build::Commands::Process::Exec.new
 
 application.add ::Build::Commands::Pipeline::List.new
+application.add ::Build::Commands::Pipeline::Create.new
+application.add ::Build::Commands::Pipeline::Add.new
 application.add ::Build::Commands::Pipeline::Info.new
 application.add ::Build::Commands::Pipeline::Diff.new
 application.add ::Build::Commands::Pipeline::Promote.new
