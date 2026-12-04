@@ -2,7 +2,7 @@
 PortSystem          1.0
 
 name                bld
-version             1.1.149
+version             1.1.150
 revision            0
 categories          sysutils net
 platforms           darwin
@@ -19,14 +19,14 @@ master_sites        https://github.com/buildio/cli/releases/download/v${version}
 
 if {${build_arch} eq "arm64"} {
     distname        bld-darwin-arm64
-    checksums       rmd160  0bebf4b0644a481e09f89a524d99c97d9c4b892c \
-                    sha256  96dcc64c46c05b1ca6102b666f2ff8afb75b64e89aecd4e6a93b2c87ea45290d \
-                    size    1401605
+    checksums       rmd160  1091d38f328ffe0af6399b58fb1bda60d7820926 \
+                    sha256  0a5283ce4dd09b7f16793c5a0f76601f68598faeaf8876c34d2202879f9bc4c9 \
+                    size    1401611
 } elseif {${build_arch} eq "x86_64"} {
     distname        bld-darwin-amd64
-    checksums       rmd160  041adb2e4a2980c6d38285062918f2ddc5ed8f27 \
-                    sha256  d46aad45fa6b19124b7a2eef631173d54914a7b6c1c4ca4591fa9a8c05d91cba \
-                    size    1403922
+    checksums       rmd160  ee1bd8dcd3ad1748d900b4f3e85ee91b2eff50e7 \
+                    sha256  f46b960cbdee5ee175bb2fb015b07993488b50a2023f7015fa3b7de3e1647a60 \
+                    size    1403920
 } else {
     known_fail      yes
     pre-fetch {
