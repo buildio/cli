@@ -4,16 +4,6 @@ require "athena-console/spec"
 require "netrc"
 require "../../src/utils"
 
-module Build
-  def self.api_host
-    "app.build.io"
-  end
-
-  def self.api_host_scheme
-    "https"
-  end
-end
-
 require "../../src/commands/base"
 require "../../src/commands/app"
 require "../../src/commands/pipelines"
