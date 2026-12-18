@@ -37,6 +37,27 @@ module Build
         api # ensure access_token is configured
         ::Build::BuildpacksApi.new
       end
+
+      def pipelines_api : ::Build::PipelinesApi
+        api
+        ::Build::PipelinesApi.new
+      end
+
+      def apps_api : ::Build::AppsApi
+        api
+        ::Build::AppsApi.new
+      end
+
+      # API refusals are {code, message[, details]}: users must never see the raw body.
+      def api_error_message(ex : ::Build::ApiError) : String
+        body = JSON.parse(ex.message.to_s) rescue nil
+        message = body.try(&.["message"]?).try(&.as_s?)
+        return ex.message.to_s unless message
+        details = body.try(&.["details"]?).try(&.as_h?)
+        return message unless details
+        "#{message}: " + details.map { |field, errors| "#{field} #{errors.as_a?.try(&.join(", ")) || errors}" }.join("; ")
+      end
+
       def t(message_key : String | Symbol, params : Hash | NamedTuple | Nil = nil) : String
         ::Build.t(message_key, params)
       end

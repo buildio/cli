@@ -165,6 +165,16 @@ en:
         options:
           team: "The team to create the app in."
         help: "Create a new application."
+      github_connect:
+        description: "Connect an app to a GitHub repository."
+        arguments:
+          repo: "GitHub repository as owner/name."
+        help: "Connect an app to a GitHub repository with your linked GitHub account.\n\nExample:\n  bld apps:github:connect owner/repo -a my-app"
+      github_auto_deploy:
+        description: "Enable automatic deploy from GitHub."
+        options:
+          branch: "Branch to deploy (default: the repo default branch)."
+        help: "Deploy on every push to the branch. Connect the app with apps:github:connect first.\n\nExample:\n  bld apps:github:auto-deploy -a my-app -b main"
       stacks:
         description: "Show the stack for an app."
         help: |
@@ -355,6 +365,16 @@ en:
         region: "The region of the cluster to access"
       help: "Login to your Build cluster"
     pipelines:
+      create:
+        description: "create a pipeline in a team"
+        arguments:
+          name: "Name of the new pipeline"
+        help: "Creates a pipeline in a team.\n\nExample:\n  bld pipelines:create my-pipeline -t my-team"
+      add:
+        description: "add an app to a pipeline at a stage"
+        options:
+          stage: "Stage: review, development, staging or production"
+        help: "Adds an existing app to a pipeline of the same team.\n\nExample:\n  bld pipelines:add my-pipeline -a my-app -s staging"
       list:
         description: "list your pipelines"
         help: "Lists pipelines accessible to the current user.\n\nUse -t to filter by team."
@@ -522,6 +542,11 @@ en:
         created: "App created:"
       stacks_set:
         success: "Stack set to %{stack} for %{app}."
+      github_connect:
+        done: "Connected %{app} to %{repo}"
+      github_auto_deploy:
+        done: "Enabled auto deploy for %{app} on branch %{branch}"
+        done_default: "Enabled auto deploy for %{app} on the repo default branch"
     buildpacks:
       none: "%{app} has no Buildpacks."
       title: "=== %{app} Buildpack%{plural}"
@@ -777,6 +802,12 @@ en:
         environments: "Environments:"
         no_apps: "No apps found in this pipeline."
       app_not_in_pipeline: "App %{app} is not in a pipeline"
+      create:
+        specify_team: "Specify a team with -t"
+        done: "Created pipeline %{pipeline} in %{team}"
+      add:
+        specify_stage: "Specify a stage with -s"
+        done: "Added %{app} to %{pipeline} as %{stage}"
       diff:
         fetching: "Fetching diff"
         no_downstream: "No downstream apps to compare."
@@ -1062,6 +1093,14 @@ en:
 
         # Promote staging to production (zero-downtime)
         bld pipelines:promote -a my-app-staging
+
+        # Create a pipeline and put apps in it
+        bld pipelines:create my-pipeline -t TEAM -j | jq '.'
+        bld pipelines:add my-pipeline -a my-app-staging -s staging
+
+        # Deploy from GitHub on every push (-b defaults to the repo default branch)
+        bld apps:github:connect owner/repo -a my-app-staging
+        bld apps:github:auto-deploy -a my-app-staging -b main
       command_reference_logs: |-
         --- Logs ---
 

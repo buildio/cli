@@ -63,6 +63,8 @@ private def metadata_app
   app.add Build::Commands::App::Info.new
   app.add Build::Commands::App::Stacks.new
   app.add Build::Commands::App::StacksSet.new
+  app.add Build::Commands::App::GithubConnect.new
+  app.add Build::Commands::App::GithubAutoDeploy.new
   app.add Build::Commands::Team::List.new
   app.add Build::Commands::Team::Info.new
   app.add Build::Commands::Namespace::List.new
@@ -78,6 +80,8 @@ private def metadata_app
   app.add Build::Commands::Process::Scale.new
   app.add Build::Commands::Process::Exec.new
   app.add Build::Commands::Pipeline::List.new
+  app.add Build::Commands::Pipeline::Create.new
+  app.add Build::Commands::Pipeline::Add.new
   app.add Build::Commands::Pipeline::Info.new
   app.add Build::Commands::Pipeline::Diff.new
   app.add Build::Commands::Pipeline::Promote.new

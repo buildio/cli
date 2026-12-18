@@ -41,6 +41,84 @@ module Build
         end
       end
 
+      @[ACONA::AsCommand("pipelines:create")]
+      class Create < Base
+        protected def configure : Nil
+          self
+            .name("pipelines:create")
+            .description(t("commands.pipelines.create.description"))
+            .argument("name", :required, t("commands.pipelines.create.arguments.name"))
+            .option("team", "t", :required, t("commands.common.options.team"))
+            .option("json", "j", :none, t("commands.common.options.json"))
+            .help(t("commands.pipelines.create.help"))
+        end
+
+        protected def execute(input : ACON::Input::Interface, output : ACON::Output::Interface) : ACON::Command::Status
+          team = input.option("team", type: String?)
+          if team.nil? || team.empty?
+            print_error(output, t("runtime.pipelines.create.specify_team"))
+            return ACON::Command::Status::FAILURE
+          end
+          request = ::Build::CreatePipelineRequest.new(name: input.argument("name", type: String), team: team)
+          pipeline = pipelines_api.create_pipeline(request)
+
+          if input.option("json", type: Bool)
+            output.puts pipeline.to_json
+          else
+            output.puts t("runtime.pipelines.create.done", pipeline: request.name, team: team)
+          end
+          ACON::Command::Status::SUCCESS
+        rescue ex : ::Build::ApiError
+          print_error(output, api_error_message(ex))
+          ACON::Command::Status::FAILURE
+        rescue ex : Exception
+          print_api_error(output, ex, local_server_hint: false)
+          ACON::Command::Status::FAILURE
+        end
+      end
+
+      @[ACONA::AsCommand("pipelines:add")]
+      class Add < Base
+        protected def configure : Nil
+          self
+            .name("pipelines:add")
+            .description(t("commands.pipelines.add.description"))
+            .argument("pipeline", :required, t("commands.common.arguments.pipeline"))
+            .option("app", "a", :required, t("commands.common.options.app"))
+            .option("stage", "s", :required, t("commands.pipelines.add.options.stage"))
+            .option("json", "j", :none, t("commands.common.options.json"))
+            .help(t("commands.pipelines.add.help"))
+        end
+
+        protected def execute(input : ACON::Input::Interface, output : ACON::Output::Interface) : ACON::Command::Status
+          app_name = input.option("app", type: String?)
+          stage = input.option("stage", type: String?)
+          if app_name.nil? || app_name.empty?
+            print_error(output, t("runtime.errors.specify_app_with_app_flag"))
+            return ACON::Command::Status::FAILURE
+          end
+          if stage.nil? || stage.empty?
+            print_error(output, t("runtime.pipelines.add.specify_stage"))
+            return ACON::Command::Status::FAILURE
+          end
+          pipeline = input.argument("pipeline", type: String)
+          app = pipelines_api.add_pipeline_app(pipeline, ::Build::AddPipelineAppRequest.new(app: app_name, stage: stage))
+
+          if input.option("json", type: Bool)
+            output.puts app.to_json
+          else
+            output.puts t("runtime.pipelines.add.done", app: app_name, pipeline: pipeline, stage: stage)
+          end
+          ACON::Command::Status::SUCCESS
+        rescue ex : ::Build::ApiError
+          print_error(output, api_error_message(ex))
+          ACON::Command::Status::FAILURE
+        rescue ex : Exception
+          print_api_error(output, ex, local_server_hint: false)
+          ACON::Command::Status::FAILURE
+        end
+      end
+
       @[ACONA::AsCommand("pipelines:info")]
       class Info < Base
         protected def configure : Nil
