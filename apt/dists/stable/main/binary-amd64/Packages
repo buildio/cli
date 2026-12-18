@@ -3,6 +3,23 @@ Priority: optional
 Section: utils
 Maintainer: Build.io <support@build.io>
 Architecture: amd64
+Version: 1.1.151-1
+Depends: ca-certificates
+Recommends: buildio-archive-keyring
+Filename: pool/main/b/bld/bld_1.1.151-1_amd64.deb
+Size: 3263444
+MD5sum: 145f254c98ff01366c7a2e5baa858827
+SHA1: 2d2711ccc7425f95f0559154d88f321ff1800924
+SHA256: 41fdc674139e099e844cafbc36fec5f362fb3beaa27762f88f556ae68ee3c8e3
+SHA512: 1a2da11ebf4eba7f91fd74715a974ff7efd19932c950ad388ba758275baf3d65c4386e2f28f9e825739776f95a3981e1830217bf40206af92f8e83222a98e49b
+Description: Build.io command-line client
+Homepage: https://app.build.io
+
+Package: bld
+Priority: optional
+Section: utils
+Maintainer: Build.io <support@build.io>
+Architecture: amd64
 Version: 1.1.150-1
 Depends: ca-certificates
 Recommends: buildio-archive-keyring
@@ -508,6 +525,22 @@ SHA256: f419908d401c63f333cb766ab17b13cd5c5552f726c4824e8effc3382e5a27fc
 SHA512: a5345a174c12798bf2e4ab201fde975298e02aaf3c4ccfac2584f5e5daa1b31563426552b11ee0dfe1e0b95477e0514ef8276a0f73d65b489bf5c7c8cebfefe9
 Description: Build.io command-line client
  Heroku-compatible command-line client for Build.io.
+Homepage: https://app.build.io
+
+Package: buildio-archive-keyring
+Priority: optional
+Section: misc
+Maintainer: Build.io <support@build.io>
+Architecture: all
+Version: 1.1.151-1
+Filename: pool/main/b/buildio-archive-keyring/buildio-archive-keyring_1.1.151-1_all.deb
+Size: 2780
+MD5sum: 1875d0581835c4ec719eccb98c61a0cb
+SHA1: a5f0152e93c3765fc46e1099049ed9e40b269b58
+SHA256: 88593f7ce4faad588c2702b5f9fd510c8e6e090711bdf2dcec8ddd13a8bbde4a
+SHA512: c4fc66d3b66548b3f3594e80f5509d23a74cdbcd8015db2d30546357bf512d9d7c3004a5cb52428dbb5bd59aae58c1f2ab6bf31d403316d9c57bda3f5c1ce7fd
+Description: Build.io APT archive signing keyring
+ Public signing keys used by the Build.io CLI APT repository.
 Homepage: https://app.build.io
 
 Package: buildio-archive-keyring
