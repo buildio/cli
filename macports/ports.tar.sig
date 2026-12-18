@@ -1,2 +1,2 @@
 untrusted comment: verify with buildio-macports.pub
-RWRqEnEMvQcZbe46e9l+KRjYTJte4t4vg08IFhn6BOIJu1wmGUst3vifMxH7tLRqS2sGZ8fmNoPUzYEUDRVhCX2iv+UjD0L0wgU=
+RWRqEnEMvQcZbWRSuGJ62SFqLM8bvQ3eeykP/mXud98wziGmYVgnPDEeslLjpHq5N/F33Qe9yW0HrGogr/thifQS2wCPD3pnpwM=
