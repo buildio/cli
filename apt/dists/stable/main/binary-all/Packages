@@ -6,10 +6,10 @@ Architecture: all
 Version: 1.1.151-1
 Filename: pool/main/b/buildio-archive-keyring/buildio-archive-keyring_1.1.151-1_all.deb
 Size: 2780
-MD5sum: 1875d0581835c4ec719eccb98c61a0cb
-SHA1: a5f0152e93c3765fc46e1099049ed9e40b269b58
-SHA256: 88593f7ce4faad588c2702b5f9fd510c8e6e090711bdf2dcec8ddd13a8bbde4a
-SHA512: c4fc66d3b66548b3f3594e80f5509d23a74cdbcd8015db2d30546357bf512d9d7c3004a5cb52428dbb5bd59aae58c1f2ab6bf31d403316d9c57bda3f5c1ce7fd
+MD5sum: 799be54c83e6a69bf7f5e33b22008e70
+SHA1: e4cd5c1088b1fff1d72d49e28351614bcb4c4782
+SHA256: 9962a33cc242db27e3199579e8e56c3c4138a57c8d312e32c043de961cf64474
+SHA512: 1d60ddce31730705fe2bdd92cf2e55cadaaf7d2d1cd0afe579704519148a6526c25cdedd11de389f794c459bf5fe2bbeeb72825330b60a35febad87ca75d2080
 Description: Build.io APT archive signing keyring
  Public signing keys used by the Build.io CLI APT repository.
 Homepage: https://app.build.io

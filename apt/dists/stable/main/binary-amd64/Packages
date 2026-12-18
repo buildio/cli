@@ -7,11 +7,11 @@ Version: 1.1.151-1
 Depends: ca-certificates
 Recommends: buildio-archive-keyring
 Filename: pool/main/b/bld/bld_1.1.151-1_amd64.deb
-Size: 3263444
-MD5sum: 145f254c98ff01366c7a2e5baa858827
-SHA1: 2d2711ccc7425f95f0559154d88f321ff1800924
-SHA256: 41fdc674139e099e844cafbc36fec5f362fb3beaa27762f88f556ae68ee3c8e3
-SHA512: 1a2da11ebf4eba7f91fd74715a974ff7efd19932c950ad388ba758275baf3d65c4386e2f28f9e825739776f95a3981e1830217bf40206af92f8e83222a98e49b
+Size: 3263410
+MD5sum: 4662623eab9c1370eb840f0c29b20a0a
+SHA1: 0abc769f4e35994a60939f52983fb352d54351d9
+SHA256: c6c901895ba50b409682d9bc81d794785d122d0c6a8810e6f60426b0242839ba
+SHA512: 639ac25da5de6608debb4ffb338c67577eb7780f04a67f663f2c70b5b90f62a56e9acd160fd3c0aabe949d38ec3a946162073923beacc68f97ac06a33acc42f4
 Description: Build.io command-line client
 Homepage: https://app.build.io
 
@@ -535,10 +535,10 @@ Architecture: all
 Version: 1.1.151-1
 Filename: pool/main/b/buildio-archive-keyring/buildio-archive-keyring_1.1.151-1_all.deb
 Size: 2780
-MD5sum: 1875d0581835c4ec719eccb98c61a0cb
-SHA1: a5f0152e93c3765fc46e1099049ed9e40b269b58
-SHA256: 88593f7ce4faad588c2702b5f9fd510c8e6e090711bdf2dcec8ddd13a8bbde4a
-SHA512: c4fc66d3b66548b3f3594e80f5509d23a74cdbcd8015db2d30546357bf512d9d7c3004a5cb52428dbb5bd59aae58c1f2ab6bf31d403316d9c57bda3f5c1ce7fd
+MD5sum: 799be54c83e6a69bf7f5e33b22008e70
+SHA1: e4cd5c1088b1fff1d72d49e28351614bcb4c4782
+SHA256: 9962a33cc242db27e3199579e8e56c3c4138a57c8d312e32c043de961cf64474
+SHA512: 1d60ddce31730705fe2bdd92cf2e55cadaaf7d2d1cd0afe579704519148a6526c25cdedd11de389f794c459bf5fe2bbeeb72825330b60a35febad87ca75d2080
 Description: Build.io APT archive signing keyring
  Public signing keys used by the Build.io CLI APT repository.
 Homepage: https://app.build.io
