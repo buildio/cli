@@ -19,14 +19,14 @@ master_sites        https://github.com/buildio/cli/releases/download/v${version}
 
 if {${build_arch} eq "arm64"} {
     distname        bld-darwin-arm64
-    checksums       rmd160  307ce5eb45efe5d2ec71caeccb421769f637e4ec \
-                    sha256  1d4b0f8110cc3074b4132d862b18eef66f9b3e89d6d91e33ec4bd82db6b8d54b \
-                    size    1418923
+    checksums       rmd160  c24685cd3faf00b13dd38b15c55fe98adfc45c9b \
+                    sha256  eaf85a38a423e595259bf669b18d4bf3748b67ca04393a0beacac2a441c88103 \
+                    size    1418921
 } elseif {${build_arch} eq "x86_64"} {
     distname        bld-darwin-amd64
-    checksums       rmd160  0cfccf404c5414504e7f6e09069a82af639b5023 \
-                    sha256  9d4da88aa4ecd930ce5a6313ffb93c1fc1875c813be08ce5ffb498e0139a3488 \
-                    size    1419470
+    checksums       rmd160  344f153e9e75daebf7d5df93a9c1b2a96899898c \
+                    sha256  e229bbd9f047d573c72e4c851391358d1b9777a7dd2a4cd6db387ced8171aabb \
+                    size    1419466
 } else {
     known_fail      yes
     pre-fetch {
